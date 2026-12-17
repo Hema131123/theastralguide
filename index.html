@@ -78,9 +78,13 @@
   .rp.hide{display:none}
   .rp .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
   .rp h3{font-size:1.02rem;font-weight:500}
-  .rp .price{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold);font-weight:600;line-height:1}
+  .rp .price{white-space:nowrap;font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold);font-weight:600;line-height:1}
   .rp p{color:var(--soft);font-size:.88rem;flex:1}
   .rp .kind{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold);opacity:.8}
+  .rp .price s{font-size:.9rem;color:var(--soft);opacity:.6;margin-right:2px}
+  .offer{background:linear-gradient(90deg,#e3c27a,#f1d9a0);color:#0d0b1f;text-align:center;padding:9px 16px;font-size:.9rem;font-weight:500}
+  .offer a{color:#0d0b1f;font-weight:600}
+  .badge{display:inline-block;background:#e3c27a;color:#0d0b1f;font-size:.68rem;font-weight:600;border-radius:20px;padding:2px 8px;margin-left:6px;letter-spacing:.5px;vertical-align:middle}
   .rp .acts{display:flex;gap:8px;flex-wrap:wrap}
   .rp.bundle{border-color:#e3c27a66;background:#e3c27a0f}
   .rp .save{font-size:.75rem;color:#a6e3b3}
@@ -96,6 +100,23 @@
 
   .cta{text-align:center;background:linear-gradient(135deg,#2a2163,#17143a);border:1px solid #e3c27a44;border-radius:22px;padding:44px 24px}
   .cta p{color:var(--soft);max-width:520px;margin:0 auto 20px}
+  .promo{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#3a2a6e,#1b1640);border:2px solid var(--gold);border-radius:24px;padding:34px}
+  .promo h2{text-align:left;margin:10px 0 8px}
+  .promo p{color:var(--soft);margin-bottom:16px}
+  .pp{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .pp s{color:var(--soft);opacity:.6;font-size:1.2rem}
+  .pp span{font-family:"Cormorant Garamond",serif;font-size:3rem;color:var(--gold);font-weight:600;line-height:1}
+  .pp em{font-style:normal;font-size:.85rem;color:#f0a597}
+  .count{text-align:center;background:#0d0b1f88;border-radius:18px;padding:20px}
+  .count .lbl{display:block;font-size:.78rem;color:var(--soft);letter-spacing:1px;text-transform:uppercase}
+  .cd{display:flex;justify-content:center;gap:12px;margin:12px 0}
+  .cd div{background:#ffffff10;border-radius:12px;padding:10px 12px;min-width:64px}
+  .cd b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.2rem;color:var(--gold);line-height:1}
+  .cd small{font-size:.7rem;color:var(--soft)}
+  .badge.hot{background:#f0a597;color:#0d0b1f}
+  .rp.feat{border:2px solid var(--gold);background:#e3c27a14}
+  .ended .until{display:none !important}
+  @media(max-width:820px){.promo{grid-template-columns:1fr;padding:24px}}
   @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.steps{grid-template-columns:1fr;gap:26px}}
 </style>
 <style>
@@ -128,6 +149,7 @@
 </head>
 <body>
 
+<div class="offer"><span class="until">✦ New: <b>Your 2027 report</b> at ₹149 till 7 January · </span>Launch offer: every other single report is just ₹79. <a href="#y2027">See offers</a></div>
 <nav class="nav"><div class="in" style="position:relative"><a class="brand" href="index.html"><i></i>The Astral Guide</a><div class="links"><a href="index.html#reports">Reports</a><a href="readings.html">Free readings</a><a href="samples.html">Samples</a><a href="index.html#faq">FAQ</a><a href="terms.html">Terms</a><a class="order" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order on Instagram</a></div><details class="menu"><summary>Menu</summary><div class="links"><a href="index.html#reports">Reports</a><a href="readings.html">Free readings</a><a href="samples.html">Samples</a><a href="index.html#faq">FAQ</a><a href="terms.html">Terms</a><a class="order" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order on Instagram</a></div></details></div></nav>
 
 <main class="wrap">
@@ -156,6 +178,25 @@
     </div>
   </header>
 
+
+  <section id="y2027" class="until" style="padding-top:20px">
+    <div class="promo">
+      <div>
+        <span class="badge hot">NEW · LAUNCH PRICE</span>
+        <h2>Your 2027 report</h2>
+        <p>A month by month guide to 2027, made for your own birth chart. See what each month brings for work, money, family and health, and which months need extra care.</p>
+        <div class="pp"><s>₹249</s><span>₹149</span><em>Offer ends 7 January 2027</em></div>
+        <a class="btn btn-gold" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order your 2027 report</a>
+        <a class="btn btn-line" href="samples.html#year-ahead">See a sample</a>
+      </div>
+      <div class="count" aria-live="polite">
+        <span class="lbl">Offer ends in</span>
+        <div class="cd"><div><b id="cd-d">-</b><small>days</small></div><div><b id="cd-h">-</b><small>hours</small></div><div><b id="cd-m">-</b><small>mins</small></div></div>
+        <span class="lbl">7 January 2027, 11:59 PM IST</span>
+      </div>
+    </div>
+  </section>
+
   <section id="how">
     <h2>How a personal report works</h2>
     <p class="sub">Three simple steps. No app, no sign up.</p>
@@ -168,7 +209,7 @@
 
   <section id="reports">
     <h2>Personal reports</h2>
-    <p class="sub">Made for your own birth chart. Tap "Sample" to see what you get before you order.</p>
+    <p class="sub">Made for your own birth chart. Launch offers: Your 2027 report ₹149 till 7 January, every other single report ₹79. Tap "Sample" to see what you get before you order.</p>
     <div class="filters" id="filters">
       <button data-f="all" class="on">All</button>
       <button data-f="astro">Vedic astrology</button>
@@ -176,28 +217,28 @@
       <button data-f="bundle">Bundles</button>
     </div>
     <div class="rgrid" id="rgrid">
-      <div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Birth chart basics</h3><span class="price">₹99</span></div><p>Your full chart in simple words: every planet, house and key yoga.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#birth-chart">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Marriage and partner prediction</h3><span class="price">₹199</span></div><p>What your chart says about your partner, marriage timing and married life.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#marriage">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Career and job guidance</h3><span class="price">₹199</span></div><p>Fields that suit you, your work strengths and good times to change jobs.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#career">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Wealth and money</h3><span class="price">₹149</span></div><p>Your money strengths, income sources and good periods for growth.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#wealth">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Property and home buying</h3><span class="price">₹149</span></div><p>Home and land in your chart, and good windows to buy.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#property">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Education and study path</h3><span class="price">₹99</span></div><p>Subjects that suit you and good times for exams and courses.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#education">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Dasha timeline</h3><span class="price">₹149</span></div><p>Your planetary periods year by year, and what each one brings.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#dasha">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Doshas and remedies</h3><span class="price">₹99</span></div><p>Mangal dosha, Kaal Sarp and Sade Sati checked, with simple remedies.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#doshas">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Divisional charts</h3><span class="price">₹149</span></div><p>Your D2, D4, D7, D9, D10 and D12 charts explained.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#divisional">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Ashtakavarga strength</h3><span class="price">₹149</span></div><p>A strength score for each of the 12 houses in your chart.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#ashtakavarga">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Transits, next 12 months</h3><span class="price">₹149</span></div><p>How Saturn, Jupiter, Rahu and Ketu affect you over the next year.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#transits">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Year ahead, month by month</h3><span class="price">₹249</span></div><p>A month by month guide for the next 12 months.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#year-ahead">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="astro"><span class="kind">Vedic astrology</span><div class="top"><h3>Kundli matching</h3><span class="price">₹249</span></div><p>36-point guna milan plus a full chart comparison for two people.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#kundli">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="num"><span class="kind">Numerology</span><div class="top"><h3>Numerology core numbers</h3><span class="price">₹79</span></div><p>Your psychic, destiny and name numbers explained.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#core-numbers">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="num"><span class="kind">Numerology</span><div class="top"><h3>Lo Shu grid and remedies</h3><span class="price">₹79</span></div><p>Your birth date grid, missing numbers and simple remedies.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#lo-shu">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="num"><span class="kind">Numerology</span><div class="top"><h3>Name check</h3><span class="price">₹99</span></div><p>Is your name number in tune with your birth numbers?</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#name-check">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="num"><span class="kind">Numerology</span><div class="top"><h3>Pinnacles and life cycles</h3><span class="price">₹99</span></div><p>Your four life phases and challenge numbers.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#pinnacles">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp" data-k="num"><span class="kind">Numerology</span><div class="top"><h3>Business name and lucky letters</h3><span class="price">₹99</span></div><p>Check up to 5 business name ideas and find lucky letters.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#business-name">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp bundle" data-k="bundle"><span class="kind">Bundle</span><div class="top"><h3>Starter pack</h3><span class="price">₹199</span></div><p>Birth chart basics, numerology core numbers, doshas and remedies</p><span class="save">You save ₹78</span><div class="acts"><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp bundle" data-k="bundle"><span class="kind">Bundle</span><div class="top"><h3>Marriage pack</h3><span class="price">₹399</span></div><p>Marriage and partner prediction, Kundli matching</p><span class="save">You save ₹49</span><div class="acts"><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp bundle" data-k="bundle"><span class="kind">Bundle</span><div class="top"><h3>Career and money pack</h3><span class="price">₹449</span></div><p>Career and job guidance, wealth and money, year ahead month by month</p><span class="save">You save ₹148</span><div class="acts"><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
-<div class="rp bundle" data-k="bundle"><span class="kind">Bundle</span><div class="top"><h3>Complete life report</h3><span class="price">₹1,499</span></div><p>All 18 reports in one go</p><span class="save">You save ₹1,043</span><div class="acts"><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp feat" data-k="astro"><span class="kind">Vedic astrology<span class="badge hot">NEW · TILL 7 JAN</span></span><div class="top"><h3>Your 2027 report</h3><span class="price"><s>₹249</s> ₹149</span></div><p>A month by month guide to 2027 for your chart: what each month brings for work, money, family and health. <b class="until">Launch price ends 7 January 2027.</b></p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#year-ahead">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+      <div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Birth chart basics</h3><span class="price"><s>₹99</s> ₹79</span></div><p>Your full chart in simple words: every planet, house and key yoga.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#birth-chart">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Marriage and partner prediction</h3><span class="price"><s>₹199</s> ₹79</span></div><p>What your chart says about your partner, marriage timing and married life.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#marriage">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Career and job guidance</h3><span class="price"><s>₹199</s> ₹79</span></div><p>Fields that suit you, your work strengths and good times to change jobs.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#career">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Wealth and money</h3><span class="price"><s>₹149</s> ₹79</span></div><p>Your money strengths, income sources and good periods for growth.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#wealth">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Property and home buying</h3><span class="price"><s>₹149</s> ₹79</span></div><p>Home and land in your chart, and good windows to buy.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#property">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Education and study path</h3><span class="price"><s>₹99</s> ₹79</span></div><p>Subjects that suit you and good times for exams and courses.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#education">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Dasha timeline</h3><span class="price"><s>₹149</s> ₹79</span></div><p>Your planetary periods year by year, and what each one brings.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#dasha">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Doshas and remedies</h3><span class="price"><s>₹99</s> ₹79</span></div><p>Mangal dosha, Kaal Sarp and Sade Sati checked, with simple remedies.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#doshas">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Divisional charts</h3><span class="price"><s>₹149</s> ₹79</span></div><p>Your D2, D4, D7, D9, D10 and D12 charts explained.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#divisional">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Ashtakavarga strength</h3><span class="price"><s>₹149</s> ₹79</span></div><p>A strength score for each of the 12 houses in your chart.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#ashtakavarga">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Transits, next 12 months</h3><span class="price"><s>₹149</s> ₹79</span></div><p>How Saturn, Jupiter, Rahu and Ketu affect you over the next year.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#transits">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="astro"><span class="kind">Vedic astrology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Kundli matching</h3><span class="price"><s>₹249</s> ₹79</span></div><p>36-point guna milan plus a full chart comparison for two people.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#kundli">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="num"><span class="kind">Numerology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Numerology core numbers</h3><span class="price"><s>₹79</s> ₹79</span></div><p>Your psychic, destiny and name numbers explained.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#core-numbers">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="num"><span class="kind">Numerology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Lo Shu grid and remedies</h3><span class="price"><s>₹79</s> ₹79</span></div><p>Your birth date grid, missing numbers and simple remedies.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#lo-shu">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="num"><span class="kind">Numerology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Name check</h3><span class="price"><s>₹99</s> ₹79</span></div><p>Is your name number in tune with your birth numbers?</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#name-check">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="num"><span class="kind">Numerology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Pinnacles and life cycles</h3><span class="price"><s>₹99</s> ₹79</span></div><p>Your four life phases and challenge numbers.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#pinnacles">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp" data-k="num"><span class="kind">Numerology<span class="badge">LAUNCH OFFER</span></span><div class="top"><h3>Business name and lucky letters</h3><span class="price"><s>₹99</s> ₹79</span></div><p>Check up to 5 business name ideas and find lucky letters.</p><div class="acts"><a class="btn btn-line btn-sm" href="samples.html#business-name">Sample</a><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp bundle" data-k="bundle"><span class="kind">Bundle</span><div class="top"><h3>Starter pack</h3><span class="price">₹199</span></div><p>Birth chart basics, numerology core numbers, doshas and remedies</p><div class="acts"><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp bundle" data-k="bundle"><span class="kind">Bundle</span><div class="top"><h3>Marriage pack</h3><span class="price">₹399</span></div><p>Marriage and partner prediction, Kundli matching</p><div class="acts"><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp bundle" data-k="bundle"><span class="kind">Bundle</span><div class="top"><h3>Career and money pack</h3><span class="price">₹449</span></div><p>Career and job guidance, wealth and money, year ahead month by month</p><div class="acts"><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
+<div class="rp bundle" data-k="bundle"><span class="kind">Bundle</span><div class="top"><h3>Complete life report</h3><span class="price">₹1,499</span></div><p>All 18 reports in one go</p><div class="acts"><a class="btn btn-gold btn-sm" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order</a></div></div>
 
     </div>
   </section>
@@ -279,6 +320,16 @@
   sel.addEventListener('change',function(){ if(sel.value) goSign(sel.value); });
   try{ var saved=localStorage.getItem('astral_sign'); if(saved && saved!=='all') sel.value=saved; }catch(e){}
   document.querySelectorAll('.sign[data-s]').forEach(function(a){ a.addEventListener('click',function(ev){ ev.preventDefault(); goSign(a.dataset.s); }); });
+  // 2027 offer countdown, ends 7 Jan 2027 23:59 IST
+  var end=new Date('2027-01-07T23:59:59+05:30').getTime();
+  function tick(){var left=end-Date.now();
+    if(left<=0){document.body.classList.add('ended');
+      document.querySelectorAll('.rp.feat .price').forEach(function(p){p.innerHTML='₹249'});
+      document.querySelectorAll('.rp.feat .badge').forEach(function(b){b.textContent='2027'});return;}
+    var d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4);
+    var D=document.getElementById('cd-d'); if(D){D.textContent=d;document.getElementById('cd-h').textContent=h;document.getElementById('cd-m').textContent=m;}
+    setTimeout(tick,30000);}
+  tick();
   // report filters
   var btns=document.querySelectorAll('#filters button');
   btns.forEach(function(b){ b.addEventListener('click',function(){
