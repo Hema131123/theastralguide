@@ -1,5 +1,5 @@
 """Works out the real sky for a date and what it means for each Moon sign.
-Usage: python3 tools/sky.py 2026-12-18  (date in IST; defaults to today)
+Usage: python3 tools/sky.py 2026-12-18 [day|week|month|year]  (date in IST; defaults to today)
 Prints JSON. Sidereal zodiac, Lahiri ayanamsa, Swiss Ephemeris (Moshier)."""
 import sys, json, datetime as dt
 import swisseph as swe
@@ -67,6 +67,50 @@ def changes(d0, days):
         prev = cur
     return ev
 
+def elong(j):
+    return (swe.calc_ut(j, swe.MOON, FL)[0][0] - swe.calc_ut(j, swe.SUN, FL)[0][0]) % 360
+
+def lunations(d0, d1):
+    """Full Moons (Purnima) and New Moons (Amavasya) from d0 to d1, by the date in IST."""
+    out = []; j = jd(d0, 0); end = jd(d1 + dt.timedelta(days=1), 0); prev = elong(j)
+    while j < end:
+        j2 = j + 0.25; cur = elong(j2)
+        for target, name in ((180, "Full Moon (Purnima)"), (0, "New Moon (Amavasya)")):
+            a, b = (prev - target) % 360, (cur - target) % 360
+            if a > 300 and b < 60:  # crossed the target angle
+                lo, hi = j, j2
+                for _ in range(40):
+                    mid = (lo + hi) / 2
+                    if (elong(mid) - target) % 360 > 300: lo = mid
+                    else: hi = mid
+                y, m, d, h = swe.revjul(hi + 5.5 / 24)
+                out.append(dict(date=dt.date(y, m, d).isoformat(), event=name))
+        j, prev = j2, cur
+    return out
+
+def month(first):
+    """The whole month: Moon sign each morning, planet changes, lunations, and houses on the 15th."""
+    nxt = (first.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+    n = (nxt - first).days
+    days = []
+    for k in range(n):
+        d = first + dt.timedelta(days=k); s = sky(jd(d, 6))
+        days.append(dict(date=d.isoformat(), moon_sign_morning=s["Moon"]["sign"]))
+    return dict(month_start=first.isoformat(), days=days,
+                events=changes(first - dt.timedelta(days=1), n),
+                lunations=lunations(first, nxt - dt.timedelta(days=1)),
+                signs_mid=day(first.replace(day=15))["signs"],
+                sun_start=sky(jd(first, 6))["Sun"]["sign"])
+
+def year(y):
+    """The whole year: houses on the 15th of each month, and the slow planet changes."""
+    first = dt.date(y, 1, 1)
+    slow = [e for e in changes(first - dt.timedelta(days=1), (dt.date(y + 1, 1, 1) - first).days)
+            if e["planet"] in ("Jupiter", "Saturn", "Rahu", "Ketu")]
+    start = sky(jd(first, 6))
+    return dict(year=y, start={n: start[n]["sign"] for n in ("Jupiter", "Saturn", "Rahu", "Ketu")},
+                events=slow, months=[day(dt.date(y, m, 15))["signs"] for m in range(1, 13)])
+
 if __name__ == "__main__":
     d = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else (dt.datetime.utcnow() + dt.timedelta(hours=5, minutes=30)).date()
     mode = sys.argv[2] if len(sys.argv) > 2 else "day"
@@ -74,6 +118,10 @@ if __name__ == "__main__":
         out = dict(week_start=d.isoformat(), days=[day(d + dt.timedelta(days=k)) for k in range(7)], events=changes(d, 7))
         for x in out["days"]: x.pop("signs")
         out["signs_start"] = day(d)["signs"]
+    elif mode == "month":
+        out = month(d.replace(day=1))
+    elif mode == "year":
+        out = year(d.year)
     else:
         out = day(d); out["events_next_7_days"] = changes(d, 7)
     print(json.dumps(out, indent=1))
