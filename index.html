@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Astral Guide | Vedic Astrology</title>
+<meta name="description" content="Weekly and monthly Vedic astrology readings for all 12 Moon signs. New weekly readings every Sunday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0d0b1f; --deep:#17143a; --gold:#e3c27a; --soft:#c9c3e6; --text:#f3f0ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--night);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(1px 1px at 10% 20%,#fff8 50%,transparent),
+      radial-gradient(1px 1px at 30% 70%,#fff6 50%,transparent),
+      radial-gradient(1.5px 1.5px at 55% 15%,#fff9 50%,transparent),
+      radial-gradient(1px 1px at 75% 55%,#fff7 50%,transparent),
+      radial-gradient(1px 1px at 90% 30%,#fff6 50%,transparent),
+      radial-gradient(1.5px 1.5px at 20% 90%,#fff8 50%,transparent),
+      radial-gradient(1px 1px at 65% 85%,#fff5 50%,transparent),
+      radial-gradient(ellipse at top,#2a2163 0%,var(--night) 60%);
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  h1,h2{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.5px}
+  .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 0}
+  .moon{width:90px;height:90px;border-radius:50%;box-shadow:inset -22px 6px 0 0 var(--gold);margin-bottom:28px;transform:rotate(-20deg)}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);color:var(--gold);line-height:1.1}
+  .hero p{color:var(--soft);font-size:1.1rem;max-width:520px;margin:18px auto 32px}
+  .btn{display:inline-block;padding:13px 28px;border-radius:40px;text-decoration:none;font-weight:500;margin:6px}
+  .btn-gold{background:var(--gold);color:var(--night)}
+  .btn-line{border:1px solid var(--gold);color:var(--gold)}
+  section{padding:70px 0}
+  section h2{font-size:2.3rem;text-align:center;color:var(--gold);margin-bottom:10px}
+  .sub{text-align:center;color:var(--soft);max-width:560px;margin:0 auto 40px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .card{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:16px;padding:26px}
+  .card h3{font-size:1.1rem;margin-bottom:8px;color:var(--text)}
+  .card p{color:var(--soft);font-size:.95rem}
+  .tag{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);display:block;margin-bottom:10px}
+  .signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
+  .sign{text-align:center;background:#ffffff08;border:1px solid #ffffff14;border-radius:14px;padding:20px 10px}
+  .sign .sym{font-size:1.9rem;color:var(--gold)}
+  .sign b{display:block;margin-top:6px;font-weight:500}
+  .sign small{color:var(--soft);font-size:.8rem;display:block}
+  .report{text-align:center;background:linear-gradient(135deg,#2a2163,#17143a);border:1px solid #e3c27a44;border-radius:22px;padding:50px 26px}
+  .report p{color:var(--soft);max-width:520px;margin:0 auto 26px}
+  .group{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold);margin:34px 0 14px}
+  .price-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 26px}
+  .item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed #ffffff22}
+  .item span{color:var(--text)}
+  .see{font-size:.75rem;color:var(--gold);opacity:.8;margin-left:6px;white-space:nowrap}
+  .item b{color:var(--gold);font-weight:500;white-space:nowrap}
+  .bundle h3{font-size:1.5rem;color:var(--gold);font-family:"Cormorant Garamond",serif}
+  .best{border-color:var(--gold);background:#e3c27a14}
+  footer{text-align:center;color:var(--soft);font-size:.85rem;padding:40px 0 50px;border-top:1px solid #ffffff14}
+  footer .note{max-width:560px;margin:12px auto 0;font-size:.78rem;opacity:.75}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="moon" aria-hidden="true"></div>
+  <h1>The Astral Guide</h1>
+  <p>Vedic astrology readings for all 12 Moon signs. Real chart-based insight, explained simply.</p>
+  <div>
+    <a class="btn btn-gold" href="#follow">Follow for weekly readings</a>
+    <a class="btn btn-line" href="#reports">Get your report</a>
+    <a class="btn btn-line" href="readings.html">Today's readings</a>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>What you'll find here</h2>
+  <p class="sub">Everything is based on Vedic astrology and actual planetary movements. Nothing made up.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="tag">Every Sunday</span>
+      <h3>Weekly readings</h3>
+      <p>What the week ahead looks like for your Moon sign, based on where the planets are moving. <a href="readings.html#week" style="color:var(--gold)">Read this week</a></p>
+    </div>
+    <div class="card">
+      <span class="tag">Every month</span>
+      <h3>Monthly predictions</h3>
+      <p>The bigger picture for the month: key transits, good days, and what to watch out for.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Short videos</span>
+      <h3>Sign facts</h3>
+      <p>Quick, interesting facts about each sign and how Vedic astrology actually works.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="about">
+  <h2>What is Vedic astrology?</h2>
+  <p class="sub">Vedic astrology, or Jyotisha, is the traditional system of astrology from India. Here are a few basics.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="tag">Real sky</span>
+      <h3>Sidereal zodiac</h3>
+      <p>Vedic astrology measures signs against the fixed stars. Western astrology uses the seasons. Today the two differ by about 24 degrees, so your Vedic sign is often one sign behind your Western sign.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Your Rashi</span>
+      <h3>Moon sign first</h3>
+      <p>Western astrology focuses on your Sun sign. Vedic astrology gives more weight to your Moon sign (Rashi) and your rising sign (Lagna). That is why our weekly readings go by Moon sign.</p>
+    </div>
+    <div class="card">
+      <span class="tag">27 stars</span>
+      <h3>Nakshatras</h3>
+      <p>The sky is split into 27 nakshatras, or lunar mansions, each 13°20' wide. The one your Moon sat in at birth is your birth star.</p>
+    </div>
+    <div class="card">
+      <span class="tag">9 grahas</span>
+      <h3>The planets</h3>
+      <p>Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn, plus Rahu and Ketu, the two points where the Moon's path crosses the Sun's path.</p>
+    </div>
+    <div class="card">
+      <span class="tag">120 years</span>
+      <h3>Vimshottari Dasha</h3>
+      <p>A timeline of planetary periods adding up to 120 years. Where you start depends on your birth star. It is used to time events in life.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Numbers</span>
+      <h3>Numerology</h3>
+      <p>Indian numerology links each number from 1 to 9 to a planet. Your birth date and name are turned into numbers that are read for personality and timing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="signs">
+  <h2>The 12 Moon signs</h2>
+  <p class="sub">In Vedic astrology, your Moon sign (Rashi) matters most for daily readings. Each sign has a ruling planet.</p>
+  <div class="signs">
+    <div class="sign"><div class="sym">♈︎</div><b>Mesha</b><small>Aries · Mars</small></div>
+    <div class="sign"><div class="sym">♉︎</div><b>Vrishabha</b><small>Taurus · Venus</small></div>
+    <div class="sign"><div class="sym">♊︎</div><b>Mithuna</b><small>Gemini · Mercury</small></div>
+    <div class="sign"><div class="sym">♋︎</div><b>Karka</b><small>Cancer · Moon</small></div>
+    <div class="sign"><div class="sym">♌︎</div><b>Simha</b><small>Leo · Sun</small></div>
+    <div class="sign"><div class="sym">♍︎</div><b>Kanya</b><small>Virgo · Mercury</small></div>
+    <div class="sign"><div class="sym">♎︎</div><b>Tula</b><small>Libra · Venus</small></div>
+    <div class="sign"><div class="sym">♏︎</div><b>Vrischika</b><small>Scorpio · Mars</small></div>
+    <div class="sign"><div class="sym">♐︎</div><b>Dhanu</b><small>Sagittarius · Jupiter</small></div>
+    <div class="sign"><div class="sym">♑︎</div><b>Makara</b><small>Capricorn · Saturn</small></div>
+    <div class="sign"><div class="sym">♒︎</div><b>Kumbha</b><small>Aquarius · Saturn</small></div>
+    <div class="sign"><div class="sym">♓︎</div><b>Meena</b><small>Pisces · Jupiter</small></div>
+  </div>
+</section>
+
+<section class="wrap" id="reports">
+  <h2>Personal reports</h2>
+  <p class="sub">Made for your own birth details. Pick a report, send your date, time and place of birth, and get it delivered as a PDF. <a href="samples.html" style="color:var(--gold)">See all samples</a></p>
+
+  <h3 class="group">Vedic astrology</h3>
+  <div class="price-list">
+    <div class="item"><span>Birth chart basics <a class="see" href="samples.html#birth-chart">See sample</a></span><b>₹99</b></div>
+    <div class="item"><span>Marriage and partner prediction <a class="see" href="samples.html#marriage">See sample</a></span><b>₹199</b></div>
+    <div class="item"><span>Career and job guidance <a class="see" href="samples.html#career">See sample</a></span><b>₹199</b></div>
+    <div class="item"><span>Wealth and money <a class="see" href="samples.html#wealth">See sample</a></span><b>₹149</b></div>
+    <div class="item"><span>Property and home buying <a class="see" href="samples.html#property">See sample</a></span><b>₹149</b></div>
+    <div class="item"><span>Education and study path <a class="see" href="samples.html#education">See sample</a></span><b>₹99</b></div>
+    <div class="item"><span>Dasha timeline <a class="see" href="samples.html#dasha">See sample</a></span><b>₹149</b></div>
+    <div class="item"><span>Doshas and remedies <a class="see" href="samples.html#doshas">See sample</a></span><b>₹99</b></div>
+    <div class="item"><span>Divisional charts <a class="see" href="samples.html#divisional">See sample</a></span><b>₹149</b></div>
+    <div class="item"><span>Ashtakavarga strength <a class="see" href="samples.html#ashtakavarga">See sample</a></span><b>₹149</b></div>
+    <div class="item"><span>Transits, next 12 months <a class="see" href="samples.html#transits">See sample</a></span><b>₹149</b></div>
+    <div class="item"><span>Year ahead, month by month <a class="see" href="samples.html#year-ahead">See sample</a></span><b>₹249</b></div>
+    <div class="item"><span>Kundli matching <a class="see" href="samples.html#kundli">See sample</a></span><b>₹249</b></div>
+  </div>
+
+  <h3 class="group">Numerology</h3>
+  <div class="price-list">
+    <div class="item"><span>Numerology core numbers <a class="see" href="samples.html#core-numbers">See sample</a></span><b>₹79</b></div>
+    <div class="item"><span>Lo Shu grid and remedies <a class="see" href="samples.html#lo-shu">See sample</a></span><b>₹79</b></div>
+    <div class="item"><span>Name check <a class="see" href="samples.html#name-check">See sample</a></span><b>₹99</b></div>
+    <div class="item"><span>Pinnacles and life cycles <a class="see" href="samples.html#pinnacles">See sample</a></span><b>₹99</b></div>
+    <div class="item"><span>Business name and lucky letters <a class="see" href="samples.html#business-name">See sample</a></span><b>₹99</b></div>
+  </div>
+
+  <h3 class="group">Bundles</h3>
+  <div class="cards">
+    <div class="card bundle">
+      <span class="tag">Starter pack</span>
+      <h3>₹199</h3>
+      <p>Birth chart basics, numerology core numbers, doshas and remedies</p>
+    </div>
+    <div class="card bundle">
+      <span class="tag">Marriage pack</span>
+      <h3>₹399</h3>
+      <p>Marriage and partner prediction, Kundli matching</p>
+    </div>
+    <div class="card bundle">
+      <span class="tag">Career and money pack</span>
+      <h3>₹449</h3>
+      <p>Career and job guidance, wealth and money, year ahead month by month</p>
+    </div>
+    <div class="card bundle best">
+      <span class="tag">Best value</span>
+      <h3>Complete life report · ₹1,499</h3>
+      <p>All 18 reports in one go</p>
+    </div>
+  </div>
+
+  <div class="cards" style="margin-top:36px">
+    <div class="card">
+      <span class="tag">How reports are made</span>
+      <h3>Software and AI</h3>
+      <p>Planet positions are calculated with the Swiss Ephemeris, a trusted astronomy library, using the Lahiri ayanamsa. The written explanations are made with the help of AI.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Please note</span>
+      <h3>Guidance, not guarantees</h3>
+      <p>Astrology is a traditional belief system, not science. Reports are for reflection and are not medical, legal, financial or mental health advice. Big decisions deserve a qualified professional.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Your data</span>
+      <h3>Kept private</h3>
+      <p>Your birth details are used only for your report and never sold or shared for marketing. Ask any time and we will delete them. <a href="terms.html" style="color:var(--gold)">Read full terms</a></p>
+    </div>
+  </div>
+
+  <div class="report" style="margin-top:36px">
+    <h2>How to order</h2>
+    <p>Send a message on Instagram with the report name, your full name, and your date, time and place of birth. Pay by UPI and your report arrives as a PDF within 3 working days. By ordering you agree to our <a href="terms.html" style="color:var(--gold)">terms</a>.</p>
+    <a class="btn btn-gold" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order on Instagram</a>
+  </div>
+</section>
+
+<section class="wrap" id="follow" style="text-align:center">
+  <h2>Follow along</h2>
+  <p class="sub">New weekly readings every Sunday.</p>
+  <a class="btn btn-gold" href="https://www.instagram.com/the_astral_guide/" target="_blank" rel="noopener">Instagram</a>
+  <a class="btn btn-line" href="https://www.youtube.com/@Theastralguide_13" target="_blank" rel="noopener">YouTube</a>
+</section>
+
+<footer class="wrap">
+  © 2026 The Astral Guide
+  <p class="note">Readings are for guidance and reflection. Reports are calculated with astronomy software and written with the help of AI. They are not a substitute for medical, legal, financial or mental health advice.</p>
+  <p class="note"><a href="terms.html">Terms, privacy and disclaimer</a> · <a href="samples.html">Report samples</a></p>
+</footer>
+
+</body>
+</html>
