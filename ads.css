@@ -1,0 +1,6 @@
+/* Google ad spaces. Hidden until an AdSense code is set in ads.js */
+.gad{display:none;max-width:760px;margin:28px auto;padding:0 22px;text-align:center}
+.gad.show{display:block}
+.gad::before{content:"Advertisement";display:block;font-family:Inter,system-ui,sans-serif;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:#c9c3e6;opacity:.6;margin-bottom:6px}
+.gad ins{min-height:100px}
+.gad.pv span{display:flex;align-items:center;justify-content:center;height:120px;border:2px dashed #e3c27a88;border-radius:12px;color:#e3c27a;font-family:Inter,system-ui,sans-serif;font-size:.9rem}
