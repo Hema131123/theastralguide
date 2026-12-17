@@ -39,49 +39,64 @@ def sky(date, mode):
 
 def fmt(d): return d.strftime("%-d %B %Y")
 
+def ordn(h): return f'{h}{"st" if h==1 else "nd" if h==2 else "rd" if h==3 else "th"}'
+
+def events_html(ev, title):
+    if not ev: return ""
+    rows = "".join(f'<li><span class="edate">{dt.date.fromisoformat(e["date"]).strftime("%a, %-d %b")}</span>{e["planet"]} {e["change"]}</li>' for e in ev)
+    return f'<div class="events"><b>{title}</b><ul>{rows}</ul></div>'
+
 def daily(date):
     s = sky(date, "day")
-    head = (f'<p class="meta">{s["weekday"]}, {fmt(date)} · Moon in <b>{s["moon_sign_morning"]}</b>'
-            + (f' (moves to {s["moon_sign_evening"]} by evening)' if s["moon_sign_evening"] != s["moon_sign_morning"] else "")
-            + f' · Nakshatra: <b>{s["nakshatra"]}</b> · Tithi: <b>{s["tithi"]}</b></p>')
-    ev = s["events_next_7_days"]
-    if ev:
-        head += '<p class="meta">Coming up: ' + "; ".join(f'{dt.date.fromisoformat(e["date"]).strftime("%-d %b")}: {e["planet"]} {e["change"]}' for e in ev) + "</p>"
+    moon = s["moon_sign_morning"] + (f' → {s["moon_sign_evening"]} by evening' if s["moon_sign_evening"] != s["moon_sign_morning"] else "")
+    head = (f'<div class="datecard"><div class="dleft"><span class="dday">{date.strftime("%-d")}</span>'
+            f'<span class="dmon">{date.strftime("%b %Y")}</span></div><div class="dright"><span class="dweek">{s["weekday"]}</span>'
+            f'<div class="chips"><span class="chip">Moon: {moon}</span><span class="chip">Nakshatra: {s["nakshatra"]}</span>'
+            f'<span class="chip">Tithi: {s["tithi"]}</span></div><span class="updated">Updated {fmt(date)}, 5 AM IST</span></div></div>')
+    head += events_html(s["events_next_7_days"], "Coming up in the next 7 days")
     cards = []
     for i, rs in enumerate(SIGNS):
         h = s["signs"][rs]["moon_house"]; mood, text = MOON[h]
-        cards.append(f'<div class="rcard {mood}"><div class="rtop"><span class="sym">{SYM[i]}</span><b>{rs}</b><small>{EN[i]}</small>'
-                     f'<span class="pill">{MOOD[mood]}</span></div><p>{text}</p></div>')
+        cards.append(f'<div class="rcard {mood}" data-sign="{rs}"><div class="rtop"><span class="sym">{SYM[i]}</span><b>{rs}</b><small>{EN[i]}</small>'
+                     f'<span class="pill">{MOOD[mood]}</span></div><p class="cdate">{date.strftime("%a, %-d %b %Y")} · Moon in your {ordn(h)} house</p><p>{text}</p></div>')
     return head + '<div class="rgrid">' + "".join(cards) + "</div>"
 
 def weekly(start):
     w = sky(start, "week"); end = start + dt.timedelta(days=6)
-    head = f'<p class="meta">Week of {start.strftime("%-d %B")} to {fmt(end)}</p>'
-    if w["events"]:
-        head += '<p class="meta">Planet changes this week: ' + "; ".join(f'{dt.date.fromisoformat(e["date"]).strftime("%-d %b")}: {e["planet"]} {e["change"]}' for e in w["events"]) + "</p>"
-    # chandrashtama days per sign
+    head = (f'<div class="datecard"><div class="dleft"><span class="dday">{start.strftime("%-d")}–{end.strftime("%-d")}</span>'
+            f'<span class="dmon">{end.strftime("%b %Y") if start.month==end.month else start.strftime("%b")+" / "+end.strftime("%b %Y")}</span></div>'
+            f'<div class="dright"><span class="dweek">Week of {start.strftime("%A, %-d %B")} to {end.strftime("%A, %-d %B %Y")}</span>'
+            f'<span class="updated">Updated {start.strftime("%-d %B %Y")}, 5 AM IST</span></div></div>')
+    strip = ""
+    for d in w["days"]:
+        dd = dt.date.fromisoformat(d["date"])
+        strip += (f'<div class="dcell"><span class="dw">{dd.strftime("%a")}</span><span class="dn">{dd.strftime("%-d %b")}</span>'
+                  f'<span class="dm">Moon in {d["moon_sign_morning"]}</span><span class="dk">{d["nakshatra"]}</span></div>')
+    head += f'<div class="strip">{strip}</div>'
+    head += events_html(w["events"], "Planet changes this week")
     ch = {rs: [] for rs in SIGNS}
     for d in w["days"]:
         ms = SIGNS.index(d["moon_sign_morning"])
         for i, rs in enumerate(SIGNS):
-            if (ms - i) % 12 + 1 == 8: ch[rs].append(dt.date.fromisoformat(d["date"]).strftime("%a %-d"))
+            if (ms - i) % 12 + 1 == 8: ch[rs].append(dt.date.fromisoformat(d["date"]).strftime("%a, %-d %b"))
     cards = []
     for i, rs in enumerate(SIGNS):
         hs = w["signs_start"][rs]["houses"]
         lines = []
         for pl in ["Jupiter", "Saturn", "Rahu", "Sun", "Mars", "Venus", "Mercury"]:
             h = hs[pl]; ok = h in GOOD[pl]
-            lines.append((ok, f'{pl} in your {h}{"st" if h==1 else "nd" if h==2 else "rd" if h==3 else "th"} house ({AREA[h]}): {"supportive" if ok else "needs patience"}'))
+            lines.append((ok, f'{pl} in your {ordn(h)} house ({AREA[h]}): {"supportive" if ok else "needs patience"}'))
         good = sum(1 for o, _ in lines if o)
+        mood = "good" if good >= 5 else "mixed" if good >= 3 else "care"
         tone = "A supportive week overall." if good >= 5 else "A mixed week. Good progress is possible with steady effort." if good >= 3 else "A week to go slow, plan carefully and avoid rushing."
         sat_h = hs["Saturn"]
         if sat_h in (12, 1, 2): tone += " You are in Sade Sati, so patience and discipline pay off."
         elif sat_h == 8: tone += " Saturn is in your 8th (Ashtama Shani), so avoid big risks."
         elif sat_h == 4: tone += " Saturn is in your 4th (Ardhashtama Shani), so look after home and health."
-        chs = f'<p class="ch">Take care on: {", ".join(ch[rs])} (Chandrashtama)</p>' if ch[rs] else ""
+        chs = f'<p class="ch">Take care on: {"; ".join(ch[rs])} (Chandrashtama)</p>' if ch[rs] else '<p class="okdays">No Chandrashtama days this week</p>'
         lis = "".join(f'<li class="{ "ok" if o else "slow"}">{t}</li>' for o, t in lines[:4])
-        cards.append(f'<div class="rcard"><div class="rtop"><span class="sym">{SYM[i]}</span><b>{rs}</b><small>{EN[i]}</small></div>'
-                     f'<p>{tone}</p><ul>{lis}</ul>{chs}</div>')
+        cards.append(f'<div class="rcard {mood}" data-sign="{rs}"><div class="rtop"><span class="sym">{SYM[i]}</span><b>{rs}</b><small>{EN[i]}</small>'
+                     f'<span class="pill">{MOOD[mood]}</span></div><p class="cdate">{start.strftime("%-d %b")} to {end.strftime("%-d %b %Y")}</p><p>{tone}</p><ul>{lis}</ul>{chs}</div>')
     return head + '<div class="rgrid">' + "".join(cards) + "</div>"
 
 def write(block, html):
