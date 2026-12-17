@@ -23,10 +23,38 @@
   .box p{color:var(--text)}
   footer{text-align:center;color:var(--soft);font-size:.8rem;margin-top:50px;opacity:.8}
 </style>
+<style>
+  .nav{position:sticky;top:0;z-index:20;background:#0d0b1fe6;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+  .nav .in{max-width:1040px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:1.35rem;color:#e3c27a;font-weight:600;white-space:nowrap}
+  .brand i{width:22px;height:22px;border-radius:50%;box-shadow:inset -6px 2px 0 0 #e3c27a;transform:rotate(-20deg);display:inline-block}
+  .links{display:flex;gap:20px;margin-left:auto;align-items:center}
+  .links a{text-decoration:none;font-size:.9rem;color:#c9c3e6}
+  .links a:hover,.links a.cur{color:#e3c27a}
+  .links .order{background:#e3c27a;color:#0d0b1f;padding:7px 16px;border-radius:30px;font-weight:500}
+  .links .order:hover{color:#0d0b1f}
+  .menu{display:none;margin-left:auto;background:none !important;border:0 !important;padding:0 !important;margin-bottom:0 !important}
+  .menu summary::after{content:none !important}
+  .menu summary{padding:6px 12px !important}
+  .menu summary{list-style:none;cursor:pointer;border:1px solid #ffffff33;border-radius:10px;padding:6px 12px;color:#f3f0ff;font-size:.9rem}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu[open] .links{display:flex}
+  @media(max-width:760px){.nav .in>.links{display:none}.menu{display:block}
+    .menu .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:#0d0b1f;border-bottom:1px solid #ffffff22;padding:8px 22px 16px}
+    .menu .links a{padding:10px 0;border-bottom:1px solid #ffffff10}.menu .links .order{text-align:center;margin-top:10px;border:0}}
+  .foot{border-top:1px solid #ffffff14;margin-top:40px;padding:36px 0 46px;font-size:.85rem;color:#c9c3e6}
+  .foot .in{max-width:1040px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+  .foot h4{color:#e3c27a;font-weight:500;margin-bottom:8px;font-size:.9rem}
+  .foot a{display:block;text-decoration:none;padding:2px 0}
+  .foot a:hover{color:#e3c27a}
+  .foot .note{grid-column:1/-1;font-size:.76rem;opacity:.8;border-top:1px solid #ffffff10;padding-top:16px}
+  @media(max-width:700px){.foot .in{grid-template-columns:1fr 1fr}.foot .in>div:first-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
+<nav class="nav"><div class="in" style="position:relative"><a class="brand" href="index.html"><i></i>The Astral Guide</a><div class="links"><a href="index.html#reports">Reports</a><a href="readings.html">Free readings</a><a href="samples.html">Samples</a><a href="index.html#faq">FAQ</a><a href="terms.html" class="cur">Terms</a><a class="order" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order on Instagram</a></div><details class="menu"><summary>Menu</summary><div class="links"><a href="index.html#reports">Reports</a><a href="readings.html">Free readings</a><a href="samples.html">Samples</a><a href="index.html#faq">FAQ</a><a href="terms.html" class="cur">Terms</a><a class="order" href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Order on Instagram</a></div></details></div></nav>
 <div class="wrap">
-  <a class="back" href="index.html">← Back to home</a>
+  
   <h1>Terms, privacy and disclaimer</h1>
   <p class="updated">Last updated: December 2026</p>
 
@@ -95,7 +123,8 @@
   <h2>13. Changes and contact</h2>
   <p>We may update these terms from time to time. The latest version will always be on this page. These terms are governed by the laws of India, and any dispute will be handled by the courts in Bengaluru, Karnataka. For questions, send us a message on Instagram at <a href="https://www.instagram.com/the_astral_guide/">@the_astral_guide</a>.</p>
 
-  <footer>© 2026 The Astral Guide</footer>
+  
 </div>
+<footer class="foot"><div class="in"><div><h4>The Astral Guide</h4><p>Vedic astrology and numerology, explained simply. Free daily and weekly readings, and personal reports from ₹79.</p></div><div><h4>Explore</h4><a href="readings.html#today">Today's reading</a><a href="readings.html#week">This week</a><a href="index.html#reports">Personal reports</a><a href="samples.html">Report samples</a></div><div><h4>Contact</h4><a href="https://www.instagram.com/the_astral_guide/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@Theastralguide_13" target="_blank" rel="noopener">YouTube</a><a href="https://ig.me/m/the_astral_guide" target="_blank" rel="noopener">Send a message</a><a href="terms.html">Terms and privacy</a></div><p class="note">© 2026 The Astral Guide · Planet positions from the Swiss Ephemeris (Lahiri ayanamsa). Written with the help of AI. For guidance and reflection only, not medical, legal, financial or mental health advice.</p></div></footer>
 </body>
 </html>
