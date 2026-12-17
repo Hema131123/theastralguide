@@ -1,18 +1,20 @@
 /* Google AdSense. Paste your publisher code (starts with ca-pub-) below.
-   While it is empty, the ad spaces stay hidden.
+   Each ad space shows only once it has an ad unit id (data-slot) from AdSense.
    Add ?adpreview=1 to any page address to see where the ad spaces are. */
 (function(){
-  var CLIENT = '';
+  var CLIENT = 'ca-pub-4337456219935119';
   var slots = document.querySelectorAll('.gad');
   if (/[?&]adpreview=1/.test(location.search)) {
     slots.forEach(function(s){ s.classList.add('show','pv'); s.innerHTML='<span>Ad space</span>'; });
     return;
   }
   if (!CLIENT) return;
-  var sc = document.createElement('script');
-  sc.async = true; sc.crossOrigin = 'anonymous';
-  sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
-  document.head.appendChild(sc);
+  if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+    var sc = document.createElement('script');
+    sc.async = true; sc.crossOrigin = 'anonymous';
+    sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
+    document.head.appendChild(sc);
+  }
   slots.forEach(function(s){
     if (!s.dataset.slot) return;
     s.classList.add('show');
