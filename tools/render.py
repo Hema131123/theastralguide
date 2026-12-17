@@ -99,8 +99,8 @@ def weekly(start):
                      f'<span class="pill">{MOOD[mood]}</span></div><p class="cdate">{start.strftime("%-d %b")} to {end.strftime("%-d %b %Y")}</p><p>{tone}</p><ul>{lis}</ul>{chs}</div>')
     return head + '<div class="rgrid">' + "".join(cards) + "</div>"
 
-def write(block, html):
-    p = os.path.join(ROOT, "readings.html"); s = open(p).read()
+def write(block, html, page="readings.html"):
+    p = os.path.join(ROOT, page); s = open(p).read()
     s, n = re.subn(rf"(<!-- {block}:START -->).*?(<!-- {block}:END -->)", lambda m: m.group(1) + html + m.group(2), s, flags=re.S)
     assert n == 1, block
     open(p, "w").write(s)
@@ -108,7 +108,11 @@ def write(block, html):
 if __name__ == "__main__":
     mode = sys.argv[1]
     d = dt.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else (dt.datetime.utcnow() + dt.timedelta(hours=5, minutes=30)).date()
-    if mode == "daily": write("DAILY", daily(d))
+    if mode == "daily":
+        write("DAILY", daily(d))
+        t = sky(d, "day")
+        write("HOME_TODAY", f'<div class="tdate"><span class="d">{d.strftime("%-d")}</span><span class="m">{d.strftime("%B %Y")}, {t["weekday"]}</span></div>'
+              f'<div class="chips"><span class="chip">Moon in {t["moon_sign_morning"]}</span><span class="chip">{t["nakshatra"]}</span><span class="chip">{t["tithi"]}</span></div>', "index.html")
     elif mode == "weekly":
         d = d - dt.timedelta(days=(d.weekday() + 1) % 7)  # back to Sunday
         write("WEEKLY", weekly(d))
